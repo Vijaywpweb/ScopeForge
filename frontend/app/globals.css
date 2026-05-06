@@ -4,6 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Dark theme (default) ── */
 :root {
   --bg: #0B0D10;
   --bg-soft: #111418;
@@ -23,6 +24,28 @@
   --err: #FF6E7A;
   --info: #60C5FF;
   --input-bg: #111418;
+}
+
+/* ── Light theme ── */
+[data-theme="light"] {
+  --bg: #F4F6F9;
+  --bg-soft: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elev: #F0F2F5;
+  --line: #E2E6EC;
+  --line-strong: #CDD2DB;
+  --ink: #111418;
+  --ink-muted: #5B6470;
+  --ink-dim: #9097A1;
+  --accent: #6C5CE7;
+  --accent-deep: #4A3DC2;
+  --accent-soft: rgba(108, 92, 231, 0.10);
+  --pink: #E84393;
+  --ok: #22C55E;
+  --warn: #EAB308;
+  --err: #EF4444;
+  --info: #3B82F6;
+  --input-bg: #F4F6F9;
 }
 
 html, body {
@@ -55,6 +78,10 @@ html, body {
 /* subtle dotted grid bg */
 .sf-grid-bg {
   background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+[data-theme="light"] .sf-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0);
   background-size: 24px 24px;
 }
 .sf-mesh-bg {
@@ -96,16 +123,33 @@ html, body {
   animation: sf-shimmer 2.4s infinite;
 }
 @keyframes sf-fadein {
-  from { transform: translateY(4px); }
-  to { transform: translateY(0); }
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.sf-fadein { animation: sf-fadein 0.5s ease-out both; }
-.tab-active { color: var(--ink); border-bottom: 2px solid var(--accent); }
+.sf-fadein { animation: sf-fadein 0.35s ease-out both; }
+
+.tab-active   { color: var(--ink); border-bottom: 2px solid var(--accent); }
 .tab-inactive { color: var(--ink-muted); border-bottom: 2px solid transparent; }
-.hairline-grad { height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+
+.hairline-grad {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
 
 /* scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #232a35; border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: #2c3441; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: #CDD2DB; }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #B0B8C4; }
+
+/* select element theming */
+select {
+  color: var(--ink);
+  background: var(--input-bg);
+}
+select option {
+  background: var(--bg-card);
+  color: var(--ink);
+}

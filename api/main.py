@@ -347,6 +347,38 @@ async def kb_add(file: UploadFile = File(...)):
     return {"added": result.get("added", 1), "id": doc_id}
 
 
+@app.get("/api/kb/docs")
+def kb_docs(collection: str = Query(default="sow_knowledge"), limit: int = Query(default=200)):
+    client = get_chroma_client()
+    col = client.get_or_create_collection(collection)
+    result = col.get(limit=limit, include=["documents", "metadatas"])
+    ids = result.get("ids", [])
+    documents = result.get("documents", []) or []
+    metadatas = result.get("metadatas", []) or []
+    docs = []
+    for i, doc_id in enumerate(ids):
+        meta = metadatas[i] if i < len(metadatas) else {}
+        docs.append({
+            "id": doc_id,
+            "title": meta.get("filename", doc_id),
+            "client": meta.get("client", ""),
+            "type": meta.get("type", ""),
+            "score": meta.get("score", None),
+            "tags": meta.get("tags", ""),
+            "updated": meta.get("uploaded_at", ""),
+            "snippet": (documents[i][:120] if i < len(documents) else ""),
+        })
+    return docs
+
+
+@app.delete("/api/kb/{doc_id}")
+def kb_delete(doc_id: str, collection: str = Query(default="sow_knowledge")):
+    client = get_chroma_client()
+    col = client.get_or_create_collection(collection)
+    col.delete(ids=[doc_id])
+    return {"deleted": True, "id": doc_id}
+
+
 @app.get("/api/kb/stats")
 def kb_stats():
     client = get_chroma_client()

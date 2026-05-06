@@ -23,6 +23,10 @@ export const downloadSOP = (id: string) => api.get(`/api/sops/${id}/download`, {
 // -- Knowledge Base
 export const addToKB = (formData: FormData) => api.post("/api/kb/add", formData);
 export const getKBStats = () => api.get("/api/kb/stats");
+export const getKBDocs = (collection?: string) =>
+  api.get("/api/kb/docs", { params: collection ? { collection } : undefined });
+export const deleteFromKB = (id: string, collection?: string) =>
+  api.delete(`/api/kb/${id}`, { params: collection ? { collection } : undefined });
 
 // -- Dashboard / Stats
 export const getHealth = () => api.get("/api/health");

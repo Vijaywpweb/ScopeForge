@@ -1,9 +1,10 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/page": "app/page.js",
-  "/generate/page": "app/generate/page.js",
-  "/settings/page": "app/settings/page.js",
-  "/kb/page": "app/kb/page.js",
-  "/library/page": "app/library/page.js",
-  "/analytics/page": "app/analytics/page.js"
+  "/(main)/page": "app/(main)/page.js",
+  "/(main)/generate/page": "app/(main)/generate/page.js",
+  "/(main)/progress/[runId]/page": "app/(main)/progress/[runId]/page.js",
+  "/(main)/library/page": "app/(main)/library/page.js",
+  "/(main)/kb/page": "app/(main)/kb/page.js",
+  "/(main)/analytics/page": "app/(main)/analytics/page.js",
+  "/(main)/settings/page": "app/(main)/settings/page.js"
 }
