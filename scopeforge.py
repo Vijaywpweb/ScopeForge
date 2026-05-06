@@ -101,6 +101,7 @@ def run_agent(file_bytes: bytes, filename: str, config: dict, company_profile: d
             "cache_hit_type": rc.cache_result.get("hit_type", "miss"),
             "plan_name": rc.plan.get("execution_plan", {}).get("plan_name", ""),
             "success": overall_score >= MATCH_THRESHOLD,
+            "task_list": rc.task_list,
         }
     except Exception as e:
         if rc:

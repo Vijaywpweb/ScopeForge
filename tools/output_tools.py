@@ -133,10 +133,10 @@ def xlsx_builder(requirement, attempts_data, final_sow, score, kw_cov, missing, 
 
     # 7) DFD
     ws7 = wb.create_sheet("DFD")
-    ws7.append(["Field", "Value"])
-    ws7.append(["Mermaid", dfd_mermaid])
+    ws7.append(["Mermaid DFD"])
+    ws7.append([dfd_mermaid])
     style_sheet(ws7)
-    ws7["B2"].font = Font(name="Courier New")
+    ws7["A2"].font = Font(name="Courier New")
 
     wb.save(path)
     return path

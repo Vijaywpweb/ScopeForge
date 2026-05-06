@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/primitives";
 export default function ProgressPage() {
   const { runId } = useParams<{ runId: string }>();
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [runData, setRunData] = useState<any>(null);
   const [plan, setPlan] = useState<any>(null);
@@ -24,19 +24,24 @@ export default function ProgressPage() {
 
   useEffect(() => {
     if (!runId) return;
+    let done = false;
     const es = new EventSource(`/api/generate/${runId}/stream`);
     es.onmessage = (e) => {
       try {
         const d = JSON.parse(e.data);
         setRunData(d);
         setTasks(d.task_list || []);
-        if (d.current_step === "audit_complete") es.close();
+        if (d.current_step === "audit_complete" || d.current_step === "failed") {
+          done = true;
+          es.close();
+          if (d.current_step === "failed") setError(d.error || "Pipeline failed");
+        }
       } catch {
         setError("Invalid stream payload");
       }
     };
     es.onerror = () => {
-      setError("Stream disconnected");
+      if (!done) setError("Stream disconnected");
       es.close();
     };
     return () => es.close();

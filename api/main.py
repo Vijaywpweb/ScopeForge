@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import glob
 import json
@@ -83,7 +84,7 @@ def _run_pipeline(run_id: str, file_bytes: bytes, filename: str, config: dict, c
             "score": result.get("score", 0.0),
             "retry_count": max(result.get("attempts", 1) - 1, 0),
             "cache_result": {"hit_type": result.get("cache_hit_type", "miss")},
-            "task_list": [],
+            "task_list": result.get("task_list", []),
             "result": result,
             "completed_at": datetime.now().isoformat(),
         }
@@ -124,10 +125,10 @@ def generate(payload: dict, background_tasks: BackgroundTasks):
 
 
 @app.get("/api/generate/{run_id}/stream")
-def stream_run(run_id: str):
+async def stream_run(run_id: str):
     path = _active_run_path(run_id)
 
-    def event_generator():
+    async def event_generator():
         started = time.time()
         while True:
             if time.time() - started > 600:
@@ -142,9 +143,9 @@ def stream_run(run_id: str):
                     "task_list": state.get("task_list", []),
                 }
                 yield {"data": json.dumps(payload)}
-                if state.get("current_step") == "audit_complete":
+                if state.get("current_step") in ("audit_complete", "failed"):
                     break
-            time.sleep(1.5)
+            await asyncio.sleep(1.5)
 
     return EventSourceResponse(event_generator())
 

@@ -7,7 +7,7 @@ from mocks.mock_preflight import mock_preflight_check
 
 
 class PreflightError(Exception):
-    def __init__(self, service: str, error_code: str) -> None:
+    def __init__(self, service: str, error_code: str = "ERR_015") -> None:
         self.service = service
         self.error_code = error_code
         super().__init__(f"{error_code}: preflight failed for service '{service}'")

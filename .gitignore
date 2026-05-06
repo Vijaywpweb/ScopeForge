@@ -1,11 +1,38 @@
+# Environment
 .env
 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Generated run artifacts
+output/
+runs/active/
+runs/failed/
+runs/tasksheets/
+
+# Vector store
+chroma_db/
+
+# Next.js
+frontend/.next/
+frontend/out/
 frontend/node_modules/
 frontend/build/
 
+# Node (legacy backend path)
 backend/node_modules/
 backend/dist/
 
-# Ignore log files
+# Logs
 *.log
-*.xlsx
+
+# Generated Excel SOW/tasksheet files (keep design docs in repo root)
+output/*.xlsx
+runs/**/*.xlsx
