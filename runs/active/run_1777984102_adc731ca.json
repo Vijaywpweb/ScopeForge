@@ -1,0 +1,23 @@
+{
+  "run_id": "run_1777984102_adc731ca",
+  "start_time": 1777984102.474454,
+  "timeout_sec": 600,
+  "error_log": [],
+  "current_step": "",
+  "retry_count": 0,
+  "plan": {
+    "file_type": "text",
+    "project_type": "default",
+    "client_name": "Acme Corp"
+  },
+  "company_profile": {
+    "name": "Acme Corp",
+    "industry": "Fintech",
+    "size": "50",
+    "tech_stack": "React+FastAPI+MySQL"
+  },
+  "cache_result": {},
+  "task_list": [],
+  "task_log": [],
+  "provider_log": []
+}

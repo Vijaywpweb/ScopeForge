@@ -1,0 +1,1 @@
+{"sections":["Executive Summary","Scope of Work","Deliverables","Project Timeline","Commercial Terms","Assumptions","Risks & Mitigations","Acceptance Criteria","Appendix","Technology Stack","Data Flow Diagram"],"required_fields":["client_name","project_type","timeline","budget"],"format_rules":{"max_tokens":1800,"language":"professional","numbering":true}}

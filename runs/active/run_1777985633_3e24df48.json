@@ -1,0 +1,366 @@
+{
+  "run_id": "run_1777985633_3e24df48",
+  "start_time": 1777985633.07126,
+  "timeout_sec": 600,
+  "error_log": [],
+  "current_step": "",
+  "retry_count": 2,
+  "plan": {
+    "file_type": "text",
+    "project_type": "default",
+    "client_name": "TestCo",
+    "execution_plan": {
+      "plan_name": "Acme Corp Fintech Platform Plan",
+      "complexity": "MEDIUM",
+      "agents_needed": [
+        "Preflight Agent",
+        "Parser Agent",
+        "Retriever Agent",
+        "Cache Agent",
+        "Planner Agent",
+        "SOW Drafter Agent",
+        "Task Validator Agent",
+        "Delivery Agent"
+      ],
+      "token_budget": 2000,
+      "retry_strategy": "FAST",
+      "deadline_flag": false,
+      "company_steps": [
+        "1. Parse requirements",
+        "2. Retrieve KB",
+        "3. Check cache",
+        "4. Load template",
+        "5. Query pricing",
+        "6. Draft SOW+DFD",
+        "7. Validate",
+        "8. Deliver"
+      ],
+      "estimated_duration_min": 5
+    },
+    "requirements_text": "Mock requirements: Build a fintech SOW pipeline with validation, retries, and provider routing.",
+    "tasksheet_path": "./runs/tasksheets/mock_run.xlsx",
+    "chunks_count": 1,
+    "kb_docs": [
+      "Acme Corp treasury modernization SOW with phased rollout and compliance controls.",
+      "Northwind mobile onboarding app delivery with KPI instrumentation and retry policy.",
+      "Globex API platform implementation with gateway hardening and caching.",
+      "Contoso analytics pipeline migration with governance and lineage requirements.",
+      "Initech customer support portal SOW including validation workflow design."
+    ],
+    "template": {
+      "sections": [
+        "Executive Summary",
+        "Scope of Work",
+        "Deliverables",
+        "Project Timeline",
+        "Commercial Terms",
+        "Assumptions",
+        "Risks & Mitigations",
+        "Acceptance Criteria",
+        "Appendix",
+        "Technology Stack",
+        "Data Flow Diagram"
+      ],
+      "required_fields": [
+        "client_name",
+        "project_type",
+        "timeline",
+        "budget"
+      ],
+      "format_rules": {
+        "max_tokens": 1800,
+        "language": "professional",
+        "numbering": true
+      }
+    },
+    "db_data": {
+      "client": {
+        "client_id": "C001",
+        "name": "Acme Corp",
+        "tier": "premium",
+        "industry": "Fintech"
+      },
+      "pricing": {
+        "rate_per_day": 850,
+        "total_estimate": 42500,
+        "breakdown": [
+          {
+            "phase": "Discovery",
+            "days": 5,
+            "cost": 4250
+          },
+          {
+            "phase": "Implementation",
+            "days": 30,
+            "cost": 25500
+          },
+          {
+            "phase": "Validation",
+            "days": 10,
+            "cost": 8500
+          },
+          {
+            "phase": "UAT & Handover",
+            "days": 5,
+            "cost": 4250
+          }
+        ]
+      }
+    },
+    "drafts": [
+      "Executive Summary\nAcme Corp requests a scoped implementation for a fintech customer operations portal that unifies onboarding, ticketing, and compliance workflows in one web interface. This low-coverage draft intentionally focuses on the core value proposition and omits several formal sections required for production delivery. The objective is to provide a baseline Statement of Work artifact for downstream validation and retry logic. The first milestone is environment setup, repository structure, and integration guardrails for internal quality checks. The second milestone is a lightweight end-to-end flow with mocked connectors and role-aware screens.\n\nScope of Work\nThe team will deliver a starter platform with secure sign-in, customer record views, and a ticket workflow for service agents. The scope includes frontend module scaffolding, backend service contracts, and a minimal persistence strategy for controlled demos. Integrations with external KYC and payment systems are represented by adapters and fixtures, not full production connectors. A traceable change log and run metadata record will be captured for each generated output. Initial analytics include run counts, average generation score, and retry attempt visibility.\n\nProject Timeline\nWeek one covers requirement normalization, architecture checkpoints, and acceptance criteria alignment. Week two covers implementation of baseline pages, service endpoints, and structured logging. Week three covers defect hardening, quality review, and release packaging for demonstration. Daily standups and twice-weekly stakeholder checkpoints are assumed throughout the engagement.\n\nCommercial Terms\nThe estimate is based on a blended delivery team and assumes client-side turnaround for approvals within one business day. Budget excludes third-party subscription costs, managed infrastructure fees, and long-term support contracts. Any material scope expansion will be documented through a change request with revised estimates. Billing is monthly with milestone-linked invoicing and a seven-day payment window.\n\nSection 11: Data Flow Diagram\ngraph LR\n  User([User])-->|submits|Parser\n  Parser-->|embeds|ChromaDB[(ChromaDB)]\n  SOWDrafter-->|calls|LLMRouter\n  LLMRouter-->|routes|AnthropicAPI([API])",
+      "Executive Summary\nAcme Corp requests a scoped implementation for a fintech customer operations portal that unifies onboarding, ticketing, and compliance workflows in one web interface. This low-coverage draft intentionally focuses on the core value proposition and omits several formal sections required for production delivery. The objective is to provide a baseline Statement of Work artifact for downstream validation and retry logic. The first milestone is environment setup, repository structure, and integration guardrails for internal quality checks. The second milestone is a lightweight end-to-end flow with mocked connectors and role-aware screens.\n\nScope of Work\nThe team will deliver a starter platform with secure sign-in, customer record views, and a ticket workflow for service agents. The scope includes frontend module scaffolding, backend service contracts, and a minimal persistence strategy for controlled demos. Integrations with external KYC and payment systems are represented by adapters and fixtures, not full production connectors. A traceable change log and run metadata record will be captured for each generated output. Initial analytics include run counts, average generation score, and retry attempt visibility.\n\nProject Timeline\nWeek one covers requirement normalization, architecture checkpoints, and acceptance criteria alignment. Week two covers implementation of baseline pages, service endpoints, and structured logging. Week three covers defect hardening, quality review, and release packaging for demonstration. Daily standups and twice-weekly stakeholder checkpoints are assumed throughout the engagement.\n\nCommercial Terms\nThe estimate is based on a blended delivery team and assumes client-side turnaround for approvals within one business day. Budget excludes third-party subscription costs, managed infrastructure fees, and long-term support contracts. Any material scope expansion will be documented through a change request with revised estimates. Billing is monthly with milestone-linked invoicing and a seven-day payment window.\n\nSection 11: Data Flow Diagram\ngraph LR\n  User([User])-->|submits|Parser\n  Parser-->|embeds|ChromaDB[(ChromaDB)]\n  SOWDrafter-->|calls|LLMRouter\n  LLMRouter-->|routes|AnthropicAPI([API])",
+      "Executive Summary\nAcme Corp requests a scoped implementation for a fintech customer operations portal that unifies onboarding, ticketing, and compliance workflows in one web interface. This low-coverage draft intentionally focuses on the core value proposition and omits several formal sections required for production delivery. The objective is to provide a baseline Statement of Work artifact for downstream validation and retry logic. The first milestone is environment setup, repository structure, and integration guardrails for internal quality checks. The second milestone is a lightweight end-to-end flow with mocked connectors and role-aware screens.\n\nScope of Work\nThe team will deliver a starter platform with secure sign-in, customer record views, and a ticket workflow for service agents. The scope includes frontend module scaffolding, backend service contracts, and a minimal persistence strategy for controlled demos. Integrations with external KYC and payment systems are represented by adapters and fixtures, not full production connectors. A traceable change log and run metadata record will be captured for each generated output. Initial analytics include run counts, average generation score, and retry attempt visibility.\n\nProject Timeline\nWeek one covers requirement normalization, architecture checkpoints, and acceptance criteria alignment. Week two covers implementation of baseline pages, service endpoints, and structured logging. Week three covers defect hardening, quality review, and release packaging for demonstration. Daily standups and twice-weekly stakeholder checkpoints are assumed throughout the engagement.\n\nCommercial Terms\nThe estimate is based on a blended delivery team and assumes client-side turnaround for approvals within one business day. Budget excludes third-party subscription costs, managed infrastructure fees, and long-term support contracts. Any material scope expansion will be documented through a change request with revised estimates. Billing is monthly with milestone-linked invoicing and a seven-day payment window.\n\nSection 11: Data Flow Diagram\ngraph LR\n  User([User])-->|submits|Parser\n  Parser-->|embeds|ChromaDB[(ChromaDB)]\n  SOWDrafter-->|calls|LLMRouter\n  LLMRouter-->|routes|AnthropicAPI([API])"
+    ],
+    "dfd": {
+      "dfd_mermaid": "graph LR\n  User([User])-->|submits|Parser\n  Parser-->|embeds|ChromaDB[(ChromaDB)]\n  SOWDrafter-->|calls|LLMRouter\n  LLMRouter-->|routes|AnthropicAPI([API])",
+      "entities": [
+        "User",
+        "Admin"
+      ],
+      "processes": [
+        "Parser",
+        "SOWDrafter",
+        "LLMRouter"
+      ],
+      "data_stores": [
+        "ChromaDB",
+        "MySQL"
+      ],
+      "flows": [
+        "User\u2192Parser",
+        "Parser\u2192ChromaDB"
+      ]
+    },
+    "score": {
+      "cosine_similarity": 0.15036377792291059,
+      "keyword_coverage": 0.4,
+      "keywords_found": 4,
+      "keywords_total": 10,
+      "missing_keywords": [
+        "requirements",
+        "build",
+        "pipeline",
+        "retries",
+        "provider",
+        "routing"
+      ],
+      "missing_sections": [
+        "Deliverables",
+        "Assumptions",
+        "Risks & Mitigations",
+        "Appendix",
+        "Technology Stack"
+      ],
+      "score": 0.25021826675374637
+    },
+    "output_file": "output\\run_1777985633_3e24df48_sow.xlsx"
+  },
+  "company_profile": {
+    "name": "TestCo",
+    "industry": "Tech"
+  },
+  "cache_result": {
+    "hit_type": "miss",
+    "cached_sow": null,
+    "similarity": 0.42,
+    "sections": []
+  },
+  "task_list": [
+    {
+      "task_id": "TASK-001",
+      "title": "Parse requirements",
+      "agent": "Parser Agent",
+      "tool_ids": [
+        "file_reader",
+        "normalizer"
+      ],
+      "expected_output": {
+        "type": "json",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [],
+      "priority": 1,
+      "validation_rules": [
+        "schema_valid",
+        "required_fields_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Retrieve KB context",
+      "agent": "Retriever Agent",
+      "tool_ids": [
+        "chroma_query"
+      ],
+      "expected_output": {
+        "type": "context_bundle",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-001"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "min_docs_retrieved",
+        "distance_below_threshold"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Evaluate semantic cache",
+      "agent": "Cache Agent",
+      "tool_ids": [
+        "semantic_cache_lookup"
+      ],
+      "expected_output": {
+        "type": "cache_result",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-002"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "hit_type_valid",
+        "similarity_scored"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Build execution plan",
+      "agent": "Planner Agent",
+      "tool_ids": [
+        "plan_builder"
+      ],
+      "expected_output": {
+        "type": "plan",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-001"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "steps_present",
+        "agents_assigned"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Load template and pricing",
+      "agent": "Pricing Agent",
+      "tool_ids": [
+        "template_loader",
+        "pricing_tool"
+      ],
+      "expected_output": {
+        "type": "pricing_payload",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-004"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "rate_present",
+        "estimate_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "Draft SOW and DFD",
+      "agent": "SOW Drafter Agent",
+      "tool_ids": [
+        "llm_router",
+        "dfd_generator"
+      ],
+      "expected_output": {
+        "type": "sow_bundle",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-003",
+        "TASK-005"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "sections_complete",
+        "dfd_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "Run post validation",
+      "agent": "Task Validator Agent",
+      "tool_ids": [
+        "task_validator"
+      ],
+      "expected_output": {
+        "type": "validation_report",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-006"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "score_above_threshold",
+        "no_blocking_failures"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "Deliver artifacts",
+      "agent": "Delivery Agent",
+      "tool_ids": [
+        "tasksheet_writer",
+        "audit_db_tool"
+      ],
+      "expected_output": {
+        "type": "delivery_manifest",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-007"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "files_saved",
+        "audit_logged"
+      ],
+      "status": "pending"
+    }
+  ],
+  "task_log": [],
+  "provider_log": [
+    {
+      "provider": "mock",
+      "model": "mock-model",
+      "tokens": 750,
+      "latency_ms": 120,
+      "cost_estimate": 0.0
+    },
+    {
+      "provider": "mock",
+      "model": "mock-model",
+      "tokens": 750,
+      "latency_ms": 120,
+      "cost_estimate": 0.0
+    },
+    {
+      "provider": "mock",
+      "model": "mock-model",
+      "tokens": 750,
+      "latency_ms": 120,
+      "cost_estimate": 0.0
+    }
+  ]
+}

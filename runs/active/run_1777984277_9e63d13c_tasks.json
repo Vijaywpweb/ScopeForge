@@ -1,0 +1,227 @@
+{
+  "run_id": "run_1777984277_9e63d13c",
+  "started_at": 1777984279.308972,
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Parse requirements",
+      "agent": "Parser Agent",
+      "tool_ids": [
+        "file_reader",
+        "normalizer"
+      ],
+      "expected_output": {
+        "type": "json",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [],
+      "priority": 1,
+      "validation_rules": [
+        "schema_valid",
+        "required_fields_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Retrieve KB context",
+      "agent": "Retriever Agent",
+      "tool_ids": [
+        "chroma_query"
+      ],
+      "expected_output": {
+        "type": "context_bundle",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-001"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "min_docs_retrieved",
+        "distance_below_threshold"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Evaluate semantic cache",
+      "agent": "Cache Agent",
+      "tool_ids": [
+        "semantic_cache_lookup"
+      ],
+      "expected_output": {
+        "type": "cache_result",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-002"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "hit_type_valid",
+        "similarity_scored"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Build execution plan",
+      "agent": "Planner Agent",
+      "tool_ids": [
+        "plan_builder"
+      ],
+      "expected_output": {
+        "type": "plan",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-001"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "steps_present",
+        "agents_assigned"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Load template and pricing",
+      "agent": "Pricing Agent",
+      "tool_ids": [
+        "template_loader",
+        "pricing_tool"
+      ],
+      "expected_output": {
+        "type": "pricing_payload",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-004"
+      ],
+      "priority": 2,
+      "validation_rules": [
+        "rate_present",
+        "estimate_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "Draft SOW and DFD",
+      "agent": "SOW Drafter Agent",
+      "tool_ids": [
+        "llm_router",
+        "dfd_generator"
+      ],
+      "expected_output": {
+        "type": "sow_bundle",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-003",
+        "TASK-005"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "sections_complete",
+        "dfd_present"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "Run post validation",
+      "agent": "Task Validator Agent",
+      "tool_ids": [
+        "task_validator"
+      ],
+      "expected_output": {
+        "type": "validation_report",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-006"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "score_above_threshold",
+        "no_blocking_failures"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "Deliver artifacts",
+      "agent": "Delivery Agent",
+      "tool_ids": [
+        "tasksheet_writer",
+        "audit_db_tool"
+      ],
+      "expected_output": {
+        "type": "delivery_manifest",
+        "quality_threshold": 0.8
+      },
+      "depends_on": [
+        "TASK-007"
+      ],
+      "priority": 1,
+      "validation_rules": [
+        "files_saved",
+        "audit_logged"
+      ],
+      "status": "pending"
+    }
+  ],
+  "updates": [
+    {
+      "step": "drafting_1",
+      "status": "running",
+      "start_t": 1777984279.310967,
+      "end_t": 1777984279.3315825,
+      "notes": "",
+      "score": null
+    },
+    {
+      "step": "drafting_1",
+      "status": "passed",
+      "start_t": 1777984279.310967,
+      "end_t": 1777984279.3525252,
+      "notes": "",
+      "score": null
+    },
+    {
+      "step": "drafting_2",
+      "status": "running",
+      "start_t": 1777984279.414361,
+      "end_t": 1777984279.4323127,
+      "notes": "",
+      "score": null
+    },
+    {
+      "step": "drafting_2",
+      "status": "passed",
+      "start_t": 1777984279.414361,
+      "end_t": 1777984279.4532568,
+      "notes": "",
+      "score": null
+    },
+    {
+      "step": "drafting_3",
+      "status": "running",
+      "start_t": 1777984279.4612358,
+      "end_t": 1777984279.480185,
+      "notes": "",
+      "score": null
+    },
+    {
+      "step": "drafting_3",
+      "status": "passed",
+      "start_t": 1777984279.4612358,
+      "end_t": 1777984279.5011287,
+      "notes": "",
+      "score": null
+    }
+  ]
+}

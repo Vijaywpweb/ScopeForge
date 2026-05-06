@@ -1,0 +1,20 @@
+{
+  "run_id": "run_1777985054_da065f70",
+  "current_step": "audit_complete",
+  "score": 0.25021826675374637,
+  "retry_count": 2,
+  "cache_result": {
+    "hit_type": "miss"
+  },
+  "task_list": [],
+  "result": {
+    "run_id": "run_1777985054_a20cd69c",
+    "file_path": "output\\run_1777985054_a20cd69c_sow.xlsx",
+    "score": 0.25021826675374637,
+    "attempts": 3,
+    "cache_hit_type": "miss",
+    "plan_name": "Acme Corp Fintech Platform Plan",
+    "success": false
+  },
+  "completed_at": "2026-05-05T18:14:17.004491"
+}
